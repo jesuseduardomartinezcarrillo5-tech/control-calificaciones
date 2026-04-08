@@ -2,34 +2,115 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Alumno</title>
-<link rel="stylesheet" href="css/styles.css">
+<title>Modo Alumno</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+h1{
+    margin-top: 20px;
+}
+
+.estado{
+    font-size: 22px;
+    margin: 10px;
+}
+
+table{
+    border-collapse: collapse;
+    margin: auto;
+    background: #a9bed3;
+}
+
+th, td{
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+}
+
+.materia{
+    width: 180px;
+    font-weight: bold;
+}
+
+.circulo{
+    font-size: 18px;
+}
+
+.calificacion{
+    font-weight: bold;
+}
+
+.promedio{
+    margin-top: 20px;
+    font-size: 20px;
+}
+</style>
 </head>
+
 <body>
 
 <h1>Modo Alumno</h1>
 
-<select id="materia" onchange="verAlumno()">
-<option>Comunicación y habilidades digitales</option>
-<option>Desarrollo humano y valores</option>
-<option>Mercadotecnia</option>
-<option>Matemáticas</option>
-<option>Informática</option>
-<option>Inglés</option>
-<option>Tutoría</option>
-</select>
+<div class="estado" id="estado">🕛 En curso</div>
 
-<br><br>
+<table id="tabla">
+</table>
 
-<label>Alumno:</label>
-<select id="numAlumno" onchange="verAlumno()"></select>
+<div class="promedio" id="promedio">
+**** <br> Promedio final
+</div>
 
-<br><br>
+<script>
 
-<button onclick="salir()">Salir</button>
+const materias = [
+"Comunicación y habilidades digitales",
+"Desarrollo humano y valores",
+"Matemáticas",
+"Mercadotecnia",
+"Informática",
+"Inglés",
+"Tutoría"
+];
 
-<div id="vistaAlumno"></div>
+// Generar tabla
+function crearTabla(){
+    let tabla = document.getElementById("tabla");
 
-<script src="js/script.js"></script>
+    // encabezado
+    let header = "<tr><th class='materia'>Materia</th>";
+    for(let i=1;i<=12;i++){
+        header += "<th>U"+i+"</th>";
+    }
+    header += "<th>Calificación</th></tr>";
+
+    tabla.innerHTML = header;
+
+    // filas
+    materias.forEach(m => {
+        let fila = "<tr>";
+        fila += "<td class='materia'>"+m+"</td>";
+
+        // unidades (todas inician en ⚪⁰)
+        for(let i=1;i<=12;i++){
+            fila += "<td class='circulo'>⚪⁰</td>";
+        }
+
+        // calificación bloqueada
+        fila += "<td class='calificacion'>****</td>";
+
+        fila += "</tr>";
+        tabla.innerHTML += fila;
+    });
+}
+
+crearTabla();
+
+</script>
+
 </body>
 </html>

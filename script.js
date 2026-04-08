@@ -1,16 +1,25 @@
 function login() {
-  let u = document.getElementById("user").value;
-  let p = document.getElementById("pass").value;
+    const user = document.getElementById("usuario").value.trim();
+    const pass = document.getElementById("password").value.trim();
 
-  if (u === "profesor" && p === "123") {
-    window.location = "profesor.html";
-  } else if (u === "alumno" && p === "123") {
-    window.location = "alumno.html";
-  } else {
-    alert("Error");
-  }
+    // PROFESOR
+    if (user === "profesor" && pass === "5") {
+        window.location.href = "profesor.html";
+        return;
+    }
+
+    // ALUMNOS (Alumno1 - Alumno95)
+    if (user.startsWith("Alumno") && pass === "2") {
+        const numero = parseInt(user.replace("Alumno", ""));
+
+        if (!isNaN(numero) && numero >= 1 && numero <= 95) {
+            window.location.href = "alumno.html";
+            return;
+        }
+    }
+
+    alert("Usuario o contraseña incorrectos");
 }
-
 // CONFIG
 const colores = ["⚪", "🔴", "🟡", "🟠", "🔵"];
 const valores = [0, 7, 8, 9, 10];

@@ -2,28 +2,217 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Profesor</title>
-<link rel="stylesheet" href="css/styles.css">
+<title>Modo Profesor</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align: center;
+    background:#f0f0f0;
+}
+
+h2{
+    margin:10px;
+}
+
+.menu{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.menu button{
+    padding:10px;
+    cursor:pointer;
+    border:none;
+    background:#3498db;
+    color:white;
+    border-radius:5px;
+}
+
+table{
+    margin:auto;
+    border-collapse:collapse;
+    background:#87CEEB;
+}
+
+td, th{
+    border:1px solid black;
+    padding:5px;
+    font-size:12px;
+}
+
+td{
+    cursor:pointer;
+}
+
+.calificacion{
+    font-weight:bold;
+}
+
+button.control{
+    margin:10px;
+    padding:10px;
+    cursor:pointer;
+}
+</style>
 </head>
+
 <body>
 
-<h1>Modo Profesor</h1>
+<h2>Modo Profesor</h2>
 
-<select id="materia" onchange="cargarTabla()">
-<option>Comunicación y habilidades digitales</option>
-<option>Desarrollo humano y valores</option>
-<option>Mercadotecnia</option>
-<option>Matemáticas</option>
-<option>Informática</option>
-<option>Inglés</option>
-<option>Tutoría</option>
-</select>
+<div class="menu" id="menuMaterias"></div>
 
-<button onclick="guardar()">Guardar</button>
-<button onclick="salir()">Salir</button>
+<div id="tablaContainer"></div>
 
-<div id="tabla"></div>
+<button class="control" onclick="guardar()">💾 Guardar</button>
+<button class="control" onclick="salir()">🚪 Salir</button>
 
-<script src="js/script.js"></script>
+<script>
+
+// ===== CONFIG =====
+const materias = [
+"Comunicación",
+"Desarrollo Humano",
+"Matemáticas",
+"Mercadotecnia",
+"Informática",
+"Inglés",
+"Tutoría"
+];
+
+const colores = ["⚪","🔴","🟡","🟠","🔵"];
+const letras = ["O","N","S","R","E"];
+const valores = [0,7,8,9,10];
+
+// ===== DATA =====
+let data = JSON.parse(localStorage.getItem("datosProfesor")) || {};
+
+// Inicializar
+materias.forEach(m=>{
+    if(!data[m]){
+        data[m]=[];
+        for(let i=0;i<95;i++){
+            let alumno=[];
+            for(let j=0;j<12;j++){
+                alumno.push({
+                    color:0,
+                    intentos:[0,0,0,0,0]
+                });
+            }
+            data[m].push(alumno);
+        }
+    }
+});
+
+// ===== MENU =====
+const menu = document.getElementById("menuMaterias");
+
+materias.forEach(m=>{
+    let btn=document.createElement("button");
+    btn.innerText=m;
+    btn.onclick=()=>mostrarMateria(m);
+    menu.appendChild(btn);
+});
+
+// ===== MOSTRAR TABLA =====
+function mostrarMateria(materia){
+
+    let html="<table>";
+    html+="<tr><th>Alumno</th>";
+
+    for(let u=1;u<=12;u++){
+        html+=`<th>U${u}</th>`;
+    }
+
+    html+="<th>Calificación</th></tr>";
+
+    data[materia].forEach((alumno,i)=>{
+
+        html+=`<tr><td>Alumno ${i+1}</td>`;
+
+        let suma=0;
+        let completas=true;
+
+        alumno.forEach((celda,j)=>{
+
+            let c=celda.color;
+            let intento=celda.intentos[c];
+
+            if(c===0 && intento===0){
+                completas=false;
+            }
+
+            suma+=valores[c];
+
+            html+=`<td onclick="cambiar('${materia}',${i},${j})">
+                ${colores[c]}<sup>${intento}</sup>(${letras[c]})
+            </td>`;
+        });
+
+        let cal="****";
+        let color="black";
+
+        if(completas){
+            let prom=Math.floor(suma/12);
+            cal=prom;
+
+            if(prom==7) color="red";
+            if(prom==8) color="gold";
+            if(prom==9) color="orange";
+            if(prom==10) color="blue";
+        }
+
+        html+=`<td class="calificacion" style="color:${color}">
+        ${cal}
+        </td>`;
+
+        html+="</tr>";
+    });
+
+    html+="</table>";
+
+    document.getElementById("tablaContainer").innerHTML=html;
+}
+
+// ===== CAMBIAR CELDA =====
+function cambiar(materia,a,u){
+
+    let celda=data[materia][a][u];
+
+    celda.color++;
+
+    if(celda.color>4){
+        celda.color=0;
+    }
+
+    let c=celda.color;
+
+    if(celda.intentos[c] < 19){
+        celda.intentos[c]++;
+    }
+
+    mostrarMateria(materia);
+}
+
+// ===== GUARDAR =====
+function guardar(){
+    localStorage.setItem("datosProfesor",JSON.stringify(data));
+    alert("Guardado");
+}
+
+// ===== SALIR =====
+function salir(){
+    window.location.href="index.html";
+}
+
+// Mostrar primera
+mostrarMateria(materias[0]);
+
+</script>
+
 </body>
 </html>
