@@ -1,0 +1,29 @@
+body {
+  font-family: Arial;
+  text-align: center;
+}
+
+.login {
+  margin-top: 100px;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 20px auto;
+  background: #007BFF; /* azul */
+  color: white;
+}
+
+td, th {
+  border: 1px solid white;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.calificacion {
+  font-weight: bold;
+}
+small {
+  font-size: 10px;
+  display: block;
+}

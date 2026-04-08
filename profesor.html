@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Profesor</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<h1>Modo Profesor</h1>
+
+<select id="materia" onchange="cargarTabla()">
+<option>Comunicación y habilidades digitales</option>
+<option>Desarrollo humano y valores</option>
+<option>Mercadotecnia</option>
+<option>Matemáticas</option>
+<option>Informática</option>
+<option>Inglés</option>
+<option>Tutoría</option>
+</select>
+
+<button onclick="guardar()">Guardar</button>
+<button onclick="salir()">Salir</button>
+
+<div id="tabla"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
